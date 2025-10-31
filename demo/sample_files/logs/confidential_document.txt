@@ -1,0 +1,81 @@
+CONFIDENTIAL DOCUMENT
+=====================
+
+Project: Quantum-Resilient Cloud Storage
+Classification: INTERNAL USE ONLY
+Date: October 14, 2025
+
+EXECUTIVE SUMMARY
+-----------------
+
+This document outlines the implementation of post-quantum cryptographic
+algorithms for securing cloud storage systems. The goal is to protect data
+against potential threats from quantum computers.
+
+KEY TECHNOLOGIES
+----------------
+
+1. CRYSTALS-Kyber (Key Encapsulation Mechanism)
+   - NIST PQC Standard
+   - Provides quantum-resistant key exchange
+   - Security Level: Kyber-1024 (Level 5)
+
+2. AES-256-GCM (Symmetric Encryption)
+   - Authenticated encryption with associated data (AEAD)
+   - 256-bit key size
+   - Galois/Counter Mode for integrity and confidentiality
+
+3. MinIO (Object Storage)
+   - S3-compatible storage backend
+   - High-performance distributed object storage
+   - Suitable for encrypted data at rest
+
+THREAT MODEL
+------------
+
+Protected Against:
+- Quantum computer attacks on key exchange (Shor's algorithm)
+- Classical attacks on symmetric encryption
+- Data-at-rest compromise
+- Man-in-the-middle attacks
+
+Not Protected Against:
+- Memory dumps during active processing
+- Side-channel attacks
+- Physical access to servers
+- Malicious insiders with system access
+
+IMPLEMENTATION NOTES
+--------------------
+
+The hybrid encryption approach combines:
+1. Kyber KEM for protecting AES keys (quantum-resistant)
+2. AES-GCM for bulk data encryption (fast, secure)
+
+Each file is encrypted with a unique AES-256 key. The AES key is then
+encapsulated using the Kyber public key, producing a KEM ciphertext.
+Only the holder of the Kyber private key can decapsulate and recover
+the AES key to decrypt the file.
+
+DEPLOYMENT CONSIDERATIONS
+-------------------------
+
+- Ensure private keys are stored in HSMs for production
+- Implement key rotation policies
+- Maintain secure backups of cryptographic keys
+- Monitor for security vulnerabilities in dependencies
+- Consider implementing key escrow for disaster recovery
+
+CONCLUSION
+----------
+
+This system provides a practical demonstration of post-quantum cryptography
+for cloud storage applications. While suitable for production with proper
+key management, this demo uses simplified key storage for ease of testing.
+
+For production deployments, consult with security professionals and follow
+NIST guidelines for post-quantum cryptography implementation.
+
+END OF DOCUMENT
+
+
