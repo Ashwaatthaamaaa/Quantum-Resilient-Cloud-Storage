@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum-Resilient Cloud Storage</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🔐 Quantum-Resilient Cloud Storage</h1>
+            <p class="subtitle">Post-quantum cryptography with CRYSTALS-Kyber KEM and AES-256-GCM</p>
+        </header>
+
+        <!-- Key Management Section -->
+        <section class="section" id="key-section">
+            <h2>🔑 Key Management</h2>
+            <div class="key-status" id="key-status">
+                <p>Checking key status...</p>
+            </div>
+            <div class="button-group">
+                <button id="generate-keys-btn" class="btn btn-primary">Generate New Keys</button>
+                <button id="rotate-keys-btn" class="btn btn-secondary">Rotate Keys</button>
+            </div>
+            <div class="alert" id="key-alert" style="display: none;"></div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="section" id="upload-section">
+            <h2>📤 Upload File</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="file-input" accept="*/*" style="display: none;">
+                <div class="upload-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to select a file or drag and drop</p>
+                    <p class="upload-hint">Maximum file size: 200 MB</p>
+                </div>
+            </div>
+            <div class="progress-container" id="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Uploading...</p>
+            </div>
+            <div class="alert" id="upload-alert" style="display: none;"></div>
+        </section>
+
+        <!-- File List Section -->
+        <section class="section" id="files-section">
+            <h2>📁 Uploaded Files</h2>
+            <div class="stats" id="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Files:</span>
+                    <span class="stat-value" id="total-files">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Size:</span>
+                    <span class="stat-value" id="total-size">0 bytes</span>
+                </div>
+            </div>
+            <div id="file-list" class="file-list">
+                <p class="empty-state">No files uploaded yet</p>
+            </div>
+            <button id="refresh-list-btn" class="btn btn-secondary">🔄 Refresh List</button>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Protected by CRYSTALS-Kyber (NIST PQC) + AES-256-GCM</p>
+            <p class="footer-note">⚠️ Demo system - Private keys stored locally unencrypted</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
+
+
